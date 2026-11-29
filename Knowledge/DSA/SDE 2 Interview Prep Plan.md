@@ -154,7 +154,24 @@ The 2026-11-22 work remains unverified: no explicit user status update was found
 
 Encouragement: Treat this as a fresh baseline—one honest, unaided attempt is a solid step forward.
 
-| 2026-11-28 | Longest Substring Without Repeating Characters (carryover) | Planned | — | Unaided Java attempt; log invariant, errors, confidence, next review |
-| 2026-11-28 | Trapping Rainwater (carryover) | Planned | — | Unaided Java attempt; log invariant, errors, confidence, next review |
-| 2026-11-28 | Parking Lot LLD (carryover) | Planned | — | Reattempt; capture trade-offs and confidence |
-| 2026-11-28 | Redis Streams resume drill (carryover) | Planned | — | Weekly resume item; validate assumptions/metrics |
+| 2026-11-28 | Longest Substring Without Repeating Characters (carryover) | Deferred — no update | — | Unaided Java attempt; log invariant, errors, confidence, next review |
+| 2026-11-28 | Trapping Rainwater (carryover) | Deferred — no update | — | Unaided Java attempt; log invariant, errors, confidence, next review |
+| 2026-11-28 | Parking Lot LLD (carryover) | Deferred — no update | — | Reattempt; capture trade-offs and confidence |
+| 2026-11-28 | Redis Streams resume drill (carryover) | Deferred — no update | — | Weekly resume item; validate assumptions/metrics |
+
+## Day 5 — 2026-11-29 (carryover; no explicit status update)
+
+The 2026-11-28 tasks have no explicit status reply in #check-ins, so they remain unfinished and are carried forward. Keep today bounded to these tasks; the interested-job interview prep queue is empty. Start unaided in Java; log invariant, complexity, edge cases, time, confidence, mistakes, and blockers.
+
+- [ ] DSA Medium — [[Longest Substring Without Repeating Characters]] (carryover): derive and implement the sliding-window invariant; test duplicate and boundary cases.
+- [ ] DSA Hard — [[Trapping Rainwater]] (carryover): derive the two-pointer invariant; compare prefix/suffix maxima and test edge cases.
+- [ ] LLD — Parking lot (carryover): specify entities/interfaces, allocation, concurrency, extensibility, and tests.
+- [ ] Weekly resume drill — Redis Streams (carryover): deliver a concise system walkthrough; verify assumptions and substantiate throughput/pod figures.
+
+Encouragement: Small, honest attempts count—write down where your reasoning gets stuck and build from there.
+
+| 2026-11-29 | Longest Substring Without Repeating Characters (carryover) | Planned | — | Unaided Java attempt; log invariant, errors, confidence, next review |
+| 2026-11-29 | Trapping Rainwater (carryover) | Planned | — | Unaided Java attempt; log invariant, errors, confidence, next review |
+| 2026-11-29 | Parking Lot LLD (carryover) | Planned | — | Reattempt; capture trade-offs and confidence |
+| 2026-11-29 | Redis Streams resume drill (carryover) | Planned | — | Weekly resume item; validate assumptions/metrics |
+
