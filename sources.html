@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module sources</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">sources</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/ubuntu/.hermes/skills/research/grounded-citations/scripts/sources.py">/home/ubuntu/.hermes/skills/research/grounded-citations/scripts/sources.py</a></td></tr></table>
+    <p><span class="code">Citation&nbsp;ledger&nbsp;for&nbsp;grounded&nbsp;answers&nbsp;and&nbsp;documents.<br>
+&nbsp;<br>
+Owns&nbsp;the&nbsp;``url&nbsp;-&gt;&nbsp;[n]``&nbsp;mapping&nbsp;used&nbsp;by&nbsp;the&nbsp;``grounded-citations``&nbsp;skill.<br>
+Ids&nbsp;are&nbsp;assigned&nbsp;at&nbsp;retrieval&nbsp;time&nbsp;and&nbsp;never&nbsp;change,&nbsp;so&nbsp;a&nbsp;draft's&nbsp;``[3]``<br>
+always&nbsp;resolves&nbsp;to&nbsp;the&nbsp;same&nbsp;page.&nbsp;&nbsp;The&nbsp;model&nbsp;only&nbsp;ever&nbsp;emits&nbsp;integers&nbsp;the<br>
+ledger&nbsp;handed&nbsp;it,&nbsp;which&nbsp;is&nbsp;what&nbsp;makes&nbsp;the&nbsp;citations&nbsp;verifiable.<br>
+&nbsp;<br>
+Subcommands<br>
+-----------<br>
+&nbsp;&nbsp;reset&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;start&nbsp;a&nbsp;clean&nbsp;ledger<br>
+&nbsp;&nbsp;add&nbsp;URL&nbsp;[URL&nbsp;...]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;register&nbsp;source(s),&nbsp;print&nbsp;their&nbsp;ids<br>
+&nbsp;&nbsp;ingest&nbsp;FILE|-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;register&nbsp;every&nbsp;url&nbsp;found&nbsp;in&nbsp;JSON&nbsp;tool&nbsp;output<br>
+&nbsp;&nbsp;quote&nbsp;ID&nbsp;--text&nbsp;T&nbsp;--from&nbsp;FILE|-&nbsp;&nbsp;attach&nbsp;verbatim&nbsp;supporting&nbsp;evidence&nbsp;to&nbsp;a&nbsp;source<br>
+&nbsp;&nbsp;list&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show&nbsp;the&nbsp;ledger<br>
+&nbsp;&nbsp;render&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;render&nbsp;a&nbsp;Sources&nbsp;block<br>
+&nbsp;&nbsp;verify&nbsp;DRAFT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;check&nbsp;a&nbsp;draft's&nbsp;citations&nbsp;against&nbsp;the&nbsp;ledger<br>
+&nbsp;<br>
+Fact-checking&nbsp;is&nbsp;evidence-backed&nbsp;citation:&nbsp;``quote``&nbsp;only&nbsp;accepts&nbsp;text&nbsp;that<br>
+literally&nbsp;appears&nbsp;in&nbsp;the&nbsp;fetched&nbsp;page&nbsp;text&nbsp;you&nbsp;point&nbsp;it&nbsp;at,&nbsp;``verify<br>
+--evidence``&nbsp;requires&nbsp;every&nbsp;cited&nbsp;source&nbsp;to&nbsp;carry&nbsp;at&nbsp;least&nbsp;one&nbsp;such&nbsp;quote,&nbsp;and<br>
+``render&nbsp;--style&nbsp;evidence``&nbsp;prints&nbsp;the&nbsp;quotes&nbsp;under&nbsp;each&nbsp;source&nbsp;so&nbsp;the&nbsp;reader<br>
+can&nbsp;check&nbsp;the&nbsp;chain&nbsp;themselves.&nbsp;&nbsp;Claims&nbsp;from&nbsp;model&nbsp;knowledge&nbsp;are&nbsp;declared&nbsp;with<br>
+an&nbsp;``[unverified]``&nbsp;marker&nbsp;rather&nbsp;than&nbsp;silently&nbsp;blended&nbsp;in.<br>
+&nbsp;<br>
+Ledger&nbsp;path&nbsp;resolution&nbsp;(first&nbsp;wins):<br>
+&nbsp;&nbsp;--ledger&nbsp;PATH<br>
+&nbsp;&nbsp;$HERMES_CITATION_LEDGER<br>
+&nbsp;&nbsp;$HERMES_HOME/cache/citations/ledger.json</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+<a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+<a href="re.html">re</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+<a href="time.html">time</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-add_sources"><strong>add_sources</strong></a>(
+    path: Path,
+    urls: Iterable[str],
+    title: str | None = None,
+    accessed: str | None = None
+) -&gt; list[dict[str, Any]]</dt><dd><span class="code">Register&nbsp;urls,&nbsp;returning&nbsp;their&nbsp;ledger&nbsp;entries&nbsp;(existing&nbsp;or&nbsp;new).</span></dd></dl>
+ <dl><dt><a name="-attach_quote"><strong>attach_quote</strong></a>(path: Path, source_id: int, quote: str, evidence: str) -&gt; dict[str, Any]</dt><dd><span class="code">Attach&nbsp;a&nbsp;verbatim&nbsp;quote&nbsp;to&nbsp;a&nbsp;ledger&nbsp;entry&nbsp;after&nbsp;checking&nbsp;it&nbsp;against<br>
+the&nbsp;evidence&nbsp;text.&nbsp;&nbsp;Raises&nbsp;SystemExit&nbsp;on&nbsp;unknown&nbsp;id&nbsp;or&nbsp;non-verbatim&nbsp;text&nbsp;—<br>
+a&nbsp;quote&nbsp;the&nbsp;page&nbsp;does&nbsp;not&nbsp;contain&nbsp;is&nbsp;exactly&nbsp;the&nbsp;fabrication&nbsp;this&nbsp;guards<br>
+against.</span></dd></dl>
+ <dl><dt><a name="-load_ledger"><strong>load_ledger</strong></a>(path: Path) -&gt; dict[str, Any]</dt></dl>
+ <dl><dt><a name="-main"><strong>main</strong></a>(argv: list[str] | None = None) -&gt; int</dt></dl>
+ <dl><dt><a name="-normalize_url"><strong>normalize_url</strong></a>(url: str) -&gt; str</dt><dd><span class="code">Canonicalize&nbsp;a&nbsp;URL&nbsp;for&nbsp;ledger&nbsp;identity.<br>
+&nbsp;<br>
+Strips&nbsp;the&nbsp;fragment&nbsp;and&nbsp;a&nbsp;trailing&nbsp;slash&nbsp;so&nbsp;``/page``,&nbsp;``/page/``&nbsp;and<br>
+``/page#section``&nbsp;are&nbsp;one&nbsp;source.&nbsp;&nbsp;Query&nbsp;strings&nbsp;are&nbsp;significant&nbsp;and&nbsp;are<br>
+kept&nbsp;—&nbsp;they&nbsp;usually&nbsp;select&nbsp;different&nbsp;content.</span></dd></dl>
+ <dl><dt><a name="-quote_in_evidence"><strong>quote_in_evidence</strong></a>(quote: str, evidence: str) -&gt; bool</dt><dd><span class="code">True&nbsp;when&nbsp;``quote``&nbsp;appears&nbsp;verbatim&nbsp;in&nbsp;the&nbsp;fetched&nbsp;``evidence``&nbsp;text,<br>
+ignoring&nbsp;whitespace,&nbsp;case,&nbsp;and&nbsp;markdown&nbsp;markup&nbsp;on&nbsp;either&nbsp;side.</span></dd></dl>
+ <dl><dt><a name="-render_sources"><strong>render_sources</strong></a>(
+    sources: list[dict[str, Any]],
+    style: str = 'markdown',
+    only: set[int] | None = None
+) -&gt; str</dt></dl>
+ <dl><dt><a name="-resolve_ledger_path"><strong>resolve_ledger_path</strong></a>(explicit: str | None = None) -&gt; Path</dt></dl>
+ <dl><dt><a name="-save_ledger"><strong>save_ledger</strong></a>(path: Path, data: dict[str, Any]) -&gt; None</dt></dl>
+ <dl><dt><a name="-urls_from_json"><strong>urls_from_json</strong></a>(payload: Any) -&gt; list[tuple[str, str]]</dt><dd><span class="code">Walk&nbsp;arbitrary&nbsp;JSON&nbsp;tool&nbsp;output&nbsp;collecting&nbsp;(url,&nbsp;title)&nbsp;pairs.<br>
+&nbsp;<br>
+Handles&nbsp;web_search&nbsp;(``data.web[]``),&nbsp;web_extract&nbsp;(``results[]``)&nbsp;and&nbsp;any<br>
+other&nbsp;nesting,&nbsp;in&nbsp;document&nbsp;order,&nbsp;deduped.</span></dd></dl>
+ <dl><dt><a name="-verify_draft"><strong>verify_draft</strong></a>(
+    draft_path: Path,
+    sources: list[dict[str, Any]],
+    strict: bool = False,
+    min_coverage: float | None = None,
+    require_evidence: bool = False
+) -&gt; tuple[int, list[str], list[str]]</dt><dd><span class="code">Return&nbsp;(exit_code,&nbsp;errors,&nbsp;warnings).</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>Iterable</strong> = typing.Iterable<br>
+<strong>SCHEMA_VERSION</strong> = 1</td></tr></table>
+</body></html>
