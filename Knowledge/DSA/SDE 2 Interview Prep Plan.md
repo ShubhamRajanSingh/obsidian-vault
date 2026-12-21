@@ -90,13 +90,15 @@ Keep the daily design question alternating between LLD and HLD by default, while
 
 | Job ID | Company / role | Research date | Reported question themes (with sources) | Prep status |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| JOB-20261102-01 | Amazon — SDE II, Amazon Business Operations | Hyderabad, India | Candidate follow-up research complete: anecdotal reports describe DSA, LLD/HLD and Leadership Principles rounds; commonly repeated prompts include Course Schedule II, Design a Rate Limiter, Find Median from Data Stream, Amazon Locker, and Number of Islands.[3] | Added — 2026-12-22; prioritize DSA + HLD mock |
 
+
+| — | — | — | — | — |
 ### Posted job IDs
 
 | Job ID | Company / role | Location | Base-pay evidence and confidence | Posting date | Status |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| JOB-20261222-01 | Amazon — SDE II, Amazon Business Operations | Hyderabad, India | Current official posting; 3+ years and backend/system-design fit.[1] JD omits salary. Role-level base evidence: 100 Amazon SDE II reports show ₹44.0 LPA median base; separate detailed report specifies ₹44 LPA base and itemizes sign-on/RSUs separately.[2] Candidate-reported/aggregated, not guaranteed for this team; medium confidence. | 2026-12-22 00:08 IST | Ready for nightly post |
 
 ### Leads collected during the day (pending nightly digest)
 
