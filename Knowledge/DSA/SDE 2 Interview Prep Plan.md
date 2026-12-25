@@ -90,7 +90,7 @@ Keep the daily design question alternating between LLD and HLD by default, while
 
 | Job ID | Company / role | Research date | Reported question themes (with sources) | Prep status |
 |---|---|---|---|---|
-| JOB-20261102-01 | Amazon — SDE II, Amazon Business Operations | Hyderabad, India | Candidate follow-up research complete: anecdotal reports describe DSA, LLD/HLD and Leadership Principles rounds; commonly repeated prompts include Course Schedule II, Design a Rate Limiter, Find Median from Data Stream, Amazon Locker, and Number of Islands.[3] | Added — 2026-12-22; prioritize DSA + HLD mock |
+| JOB-20261102-01 | Amazon — SDE II, Amazon Business Operations | Hyderabad, India | Candidate follow-up research complete: anecdotal reports describe DSA, LLD/HLD and Leadership Principles rounds; commonly repeated prompts include Course Schedule II, Design a Rate Limiter, Find Median from Data Stream, Amazon Locker, and Number of Islands.[3] | Scheduled — 2026-12-25 (Course Schedule II + rate-limiter HLD) |
 
 
 | — | — | — | — | — |
@@ -181,3 +181,22 @@ Encouragement: Small, honest attempts count—write down where your reasoning ge
 | 2026-11-29 | Parking Lot LLD (carryover) | Planned | — | Reattempt; capture trade-offs and confidence |
 | 2026-11-29 | Redis Streams resume drill (carryover) | Planned | — | Weekly resume item; validate assumptions/metrics |
 
+
+
+## Day — 2026-12-25 (IST; carryover and company queue)
+
+No explicit status update for prior assigned work was found in recent #check-ins; do not infer completion. Keep today bounded and use unaided attempts. Fold the Amazon queue theme into existing workload.
+
+- [ ] DSA Medium — [[Longest Substring Without Repeating Characters]] (carryover): state the window invariant, implement in Java, and test repeated-character boundaries.
+- [ ] DSA Medium — [[Course Schedule II]] (Amazon queue): derive the topological-order invariant, implement in Java, and test cycles/disconnected nodes.
+- [ ] HLD — Design a rate limiter (Amazon queue): define APIs/requirements, compare token bucket and sliding window, discuss distributed consistency, hot keys, failure behavior, and tests.
+- [ ] Weekly resume drill — Redis Streams: give a 2-minute walkthrough; explain consumer-group recovery/retries and validate stated throughput/pod figures without inventing metrics.
+
+For both DSA tasks: explain brute force, approach/invariant, complexity, implementation, edge cases, then record time, confidence, and errors. No mastery is assumed.
+
+Encouragement: Focus on clear invariants and honest evidence; one deliberate attempt at a time.
+
+| 2026-12-25 | Longest Substring Without Repeating Characters (carryover) | Planned | — | Unaided Java attempt; invariant, errors, confidence, next review |
+| 2026-12-25 | Course Schedule II (Amazon queue) | Planned | — | Unaided Java attempt; cycle cases, errors, confidence |
+| 2026-12-25 | Rate Limiter HLD (Amazon queue) | Planned | — | Requirements, algorithms, distributed trade-offs, failure modes |
+| 2026-12-25 | Redis Streams resume drill | Planned | — | Weekly item; validate assumptions and metrics |
